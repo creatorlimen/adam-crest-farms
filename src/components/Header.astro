@@ -1,5 +1,6 @@
 ---
 import { href } from "../lib/site.mjs";
+import { whatsappUrl } from '../lib/contact.mjs';
 const { route } = Astro.props;
 const links = [
   ['/', 'Home'], ['/products/', 'Products'], ['/about/', 'About'],
@@ -16,9 +17,11 @@ const links = [
       <nav id="navigation" aria-label="Main navigation">
         {links.map(([path, label]) => <a
           href={href(route, path)}
-          class={path === '/contact/' ? 'button button-small button-gold' : undefined}
           aria-current={route === path ? 'page' : path !== '/' && route.startsWith(path) ? 'location' : undefined}
-        >{label}{path === '/contact/' && <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>}</a>)}
+        >{label}</a>)}
+        <a class="button button-small button-gold" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          WhatsApp <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
       </nav>
     </header>
 </div>

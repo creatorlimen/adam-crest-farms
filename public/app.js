@@ -21,49 +21,46 @@
   });
   mobile.addEventListener('change', () => closeMenu());
 
-  for (const link of document.querySelectorAll('[data-instagram]')) link.href = window.FARM_CONFIG.instagramUrl;
   const form = document.querySelector('#enquiry-form');
-  if (!form) return;
+  if (!form || !window.FarmEnquiry) return;
   const product = document.querySelector('#product');
   const result = document.querySelector('#enquiry-result');
   const message = document.querySelector('#enquiry-message');
   const copy = document.querySelector('#copy-enquiry');
   const status = document.querySelector('#copy-status');
-  const whatsappNumber = window.FARM_CONFIG.whatsappNumber;
-  const whatsappReady = typeof whatsappNumber === 'string' && /^[1-9]\d{7,14}$/.test(whatsappNumber);
-  const whatsappLink = document.querySelector('#whatsapp-link');
-  document.querySelector('#composer-fields').hidden = false;
-  if (whatsappReady) {
-    whatsappLink.hidden = false;
-    whatsappLink.href = `https://wa.me/${whatsappNumber}`;
-  }
   const requested = new URLSearchParams(window.location.search).get('product');
   if ([...product.options].some(option => option.value === requested)) product.value = requested;
+
+  function currentEnquiry() {
+    return window.FarmEnquiry.formatEnquiry({
+      product: product.value,
+      location: form.elements.location.value,
+      details: form.elements.details.value
+    });
+  }
+
   form.addEventListener('input', () => {
     result.hidden = true;
     status.textContent = '';
-    if (whatsappReady) whatsappLink.href = `https://wa.me/${whatsappNumber}`;
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    message.value = window.FarmEnquiry.formatEnquiry({ product: product.value, location: form.elements.location.value, details: form.elements.details.value });
-    result.hidden = false;
-    status.textContent = 'Your enquiry is ready. Copy it, then open Instagram to send it.';
-    if (whatsappReady) {
-      whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.value)}`;
-      status.textContent = 'Your enquiry is ready. Copy it for Instagram or continue on WhatsApp.';
-    }
-    message.focus({ preventScroll: true });
-    result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+    window.location.assign(form.action + '?text=' + encodeURIComponent(currentEnquiry()));
   });
   copy.addEventListener('click', async () => {
+    const text = currentEnquiry();
     try {
-      await navigator.clipboard.writeText(message.value);
-      status.textContent = 'Enquiry copied. Open Instagram and paste it into your message. Nothing has been sent yet.';
+      await navigator.clipboard.writeText(text);
+      if (text === currentEnquiry()) status.textContent = 'Enquiry copied.';
     } catch {
+      if (text !== currentEnquiry()) return;
+      message.value = text;
+      result.hidden = false;
       message.focus();
       message.select();
-      status.textContent = 'Please copy the selected text manually, then paste it into your Instagram message.';
+      status.textContent = 'Please copy the selected text manually.';
     }
   });
+  document.querySelector('#enquiry-fallback').hidden = true;
+  document.querySelector('#composer-fields').hidden = false;
 })();

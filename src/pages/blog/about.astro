@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { href } from '../../lib/site.mjs';
+import { whatsappLink, whatsappUrl } from '../../lib/contact.mjs';
 const route = '/blog/about/';
 ---
 <Base route={route} title="About the farm journal | Adam Crest Farms" description="How Adam Crest Farms researches its journal: original sources, clear explanations, honest dates and a distinction between general knowledge and farm details.">
@@ -16,8 +17,8 @@ const route = '/blog/about/';
       <h2>Dates and updates</h2>
       <p>Publication dates reflect when an article first goes live. An updated date records a substantive revision. A research-check date tells you when we last consulted the cited material. Drafts are labelled during local review.</p>
       <h2>Questions and corrections</h2>
-      <p>If something needs a closer look, contact <a href="https://www.instagram.com/adamcrestfarms/" target="_blank" rel="noopener noreferrer">@adamcrestfarms on Instagram</a> with the article title and the point you want us to review.</p>
-      <p>For product availability and arrangements, <a href={href(route, '/contact/')}>contact the farm directly</a>.</p>
+      <p>To suggest a correction, <a href={whatsappLink('Hello Adam Crest Farms, I have a question about a Farm Journal article.')} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> with the article title and the point you want us to review.</p>
+      <p>For product availability and arrangements, <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">chat with the farm on WhatsApp</a>.</p>
     </div>
   </div>
 </Base>

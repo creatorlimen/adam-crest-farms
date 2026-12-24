@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FarmCover from '../components/FarmCover.astro';
 import { products } from '../lib/products.mjs';
+import { productEnquiryUrl, whatsappNumber, whatsappUrl } from '../lib/contact.mjs';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import { absolute, href, articleRoute, categories, readingMinutes } from '../lib/site.mjs';
@@ -17,6 +18,7 @@ const featuredPost = (await getPosts())[0];
 const schema = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Adam Crest Farms',
   url: absolute('/'), logo: absolute('/assets/brand/adam-crest-farms-logo.jpeg'), foundingDate: '2026',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'WhatsApp enquiries', telephone: whatsappNumber.replaceAll(' ', ''), url: whatsappUrl },
   address: { '@type': 'PostalAddress', streetAddress: 'Ologobi Village', addressLocality: 'Ede South', addressRegion: 'Osun State', addressCountry: 'NG' },
   sameAs: ['https://www.instagram.com/adamcrestfarms/', 'https://www.tiktok.com/@adamcrestfarms', 'https://www.facebook.com/profile.php?id=61596237654943']
 };
@@ -80,10 +82,10 @@ const schema = {
   </section>
   <section class="category-path" aria-labelledby="quick-title">
     <div class="section wrap">
-      <h2 id="quick-title" class="market-title">Pick a category. <em>Start an enquiry.</em></h2>
+      <h2 id="quick-title" class="market-title">Pick a category. <em>Chat on WhatsApp.</em></h2>
       <div class="category-links">{products.map(product => (
-        <a href={href(route, '/contact/') + '?product=' + encodeURIComponent(product.name)} aria-label={'Start a ' + product.name.toLowerCase() + ' enquiry'}>
-          <span>{product.name}</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        <a href={productEnquiryUrl(product)} target="_blank" rel="noopener noreferrer" aria-label={product.name + ' enquiry on WhatsApp'}>
+          <span>{product.name}</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
         </a>
       ))}</div>
     </div>
@@ -102,9 +104,8 @@ const schema = {
     <div class="section contact-layout">
       <div class="home-enquiry-copy">
         <h2 id="form-title">Ready to <em>enquire?</em></h2>
-        <p>Need multiple items? List them in one enquiry, then copy your message and send it to us on Instagram.</p>
-        <a class="text-link" href={href(route, '/contact/')}>Contact details <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
-        <a id="whatsapp-link" class="button button-gold" href="#form-title" target="_blank" rel="noopener noreferrer" hidden>Continue on WhatsApp</a>
+        <p>Need a quote for several items? Include the quantities and when you need them in one message.</p>
+        <a class="text-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {whatsappNumber} <svg class="icon" aria-hidden="true"><use href="#external" /></svg></a>
       </div>
       <div class="enquiry-card"><EnquiryForm /></div>
     </div>

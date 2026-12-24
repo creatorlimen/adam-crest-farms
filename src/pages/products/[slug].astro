@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import { href } from '../../lib/site.mjs';
 import { products, productRoute } from '../../lib/products.mjs';
+import { productEnquiryUrl } from '../../lib/contact.mjs';
 
 export function getStaticPaths() {
   return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product } = Astro.props;
 const route = productRoute(product);
-const contact = href(route, '/contact/') + '?product=' + encodeURIComponent(product.name);
 ---
 <Base route={route} title={product.name + ' | Adam Crest Farms'} description={product.intro} image={product.image ?? product.art} imageAlt={product.alt ?? product.artAlt}>
   <article class="wrap detail-page">
@@ -22,7 +22,7 @@ const contact = href(route, '/contact/') + '?product=' + encodeURIComponent(prod
       <div class="detail-facts">
         {product.items && <><h2>{product.listTitle}</h2><ul>{product.items.map(item => <li>{item}</li>)}</ul></>}
         <p>{product.enquiry}</p>
-        <a class="button button-forest" href={contact}>Enquire about {product.name.toLowerCase()} <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+        <a class="button button-forest" href={productEnquiryUrl(product)} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <svg class="icon" aria-hidden="true"><use href="#external" /></svg></a>
       </div>
     </div>
     <nav class="related-groups" aria-label="Other farm products">

@@ -4,12 +4,22 @@ import { whatsappUrl } from '../lib/contact.mjs';
 ---
 <form id="enquiry-form" aria-labelledby="form-title" action={whatsappUrl}>
   <div id="composer-fields" hidden>
-    <label for="product">I’m interested in</label>
-    <select id="product" name="product"><option>General enquiry</option>{products.map(product => <option>{product.name}</option>)}</select>
+    <label for="product">Enquiry topic</label>
+    <select id="product" name="product">
+      <option>General enquiry</option>
+      <optgroup label="Products and supply">
+        {products.map(product => <option data-prompt="Quantity, product details and preferred dates">{product.name}</option>)}
+        <option data-prompt="Products, quantities and how often you need them">Commercial supply</option>
+      </optgroup>
+      <optgroup label="Research and partnerships">
+        <option data-prompt="Your research question and how the farm could help">Agricultural research</option>
+        <option data-prompt="Who you represent and how you’d like to work together">Partnerships</option>
+      </optgroup>
+    </select>
     <label for="location">Your location</label>
     <input id="location" name="location" type="text" autocomplete="address-level2" maxlength="120" placeholder="Town or state" />
     <label for="details">Your enquiry <span>(optional)</span></label>
-    <textarea id="details" name="details" rows="3" maxlength="1500" placeholder="Product details, quantity and preferred dates"></textarea>
+    <textarea id="details" name="details" rows="3" maxlength="1500" placeholder="Tell us about your request"></textarea>
     <button class="button button-forest" type="submit">Continue on WhatsApp <svg class="icon" aria-hidden="true"><use href="#external" /></svg></button>
     <div class="copy-options">
       <button id="copy-enquiry" type="button">Copy enquiry</button>
@@ -20,5 +30,5 @@ import { whatsappUrl } from '../lib/contact.mjs';
       <textarea id="enquiry-message" rows="6" readonly></textarea>
     </div>
   </div>
-  <p id="enquiry-fallback"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> with the product, quantity and your location.</p>
+  <p id="enquiry-fallback"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> about products, research or partnerships.</p>
 </form>

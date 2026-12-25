@@ -120,12 +120,16 @@ h1 em,.story-heading em,.catalogue-heading em,.contact-copy em { color:#776022; 
 .journal-feature { background:#fffaf1; }
 .story-heading,.catalogue-heading { margin-bottom:clamp(30px,4vw,56px); }
 .story-spread { display:grid; grid-template-columns:1fr 1.06fr; gap:clamp(36px,7vw,104px); align-items:center; }
-.story-photo { width:100%; height:auto; aspect-ratio:1.05; object-fit:cover; object-position:center 48%; border-radius:2px 66px 2px 2px; }
+.story-photo { width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center 48%; border-radius:2px 66px 2px 2px; }
 .story-prose { max-width:55ch; }
 .story-prose h2,.detail-facts h2,.enquiry-card h2 { font-size:clamp(28px,3vw,42px); }
 .story-prose p,.detail-intro p,.detail-facts>p,.catalogue-heading p,.contact-copy>p { color:var(--muted); }
 .story-prose p { margin:15px 0 24px; }
 .story-prose .text-link { font-weight:600; }
+.story-contact { text-decoration:underline; text-underline-offset:3px; color:var(--forest); }
+@media (min-width:761px) and (max-width:1050px) {
+  .story-photo { align-self:start; position:sticky; top:24px; }
+}
 .story-mascot { width:52px; height:auto; vertical-align:middle; margin-left:20px; }
 .catalogue-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; }
 .catalogue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }

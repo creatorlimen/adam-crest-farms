@@ -12,7 +12,10 @@ if (publishedOnly && (!configuredOrigin || parsedOrigin.protocol !== 'https:' ||
 }
 export const siteUrl = parsedOrigin.origin;
 export const siteName = 'Adam Crest Farms';
-export const categories = { ostriches: 'Ostriches', sheep: 'Sheep', goats: 'Goats', crops: 'Crops', 'farm-life': 'Farm life' };
+export const categories = {
+  ostriches: 'Ostriches', sheep: 'Sheep', goats: 'Goats', crops: 'Crops', 'farm-life': 'Farm life',
+  research: 'Agricultural research', innovation: 'Innovation', 'agricultural-developments': 'Agricultural developments'
+};
 export const today = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 // Preview links also work when dist/index.html is opened directly from disk.

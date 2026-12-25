@@ -15,22 +15,38 @@ const places = [
   { title: 'The ostrich paddock', image: 'ostrich-paddock', width: 720, height: 1280, alt: 'Adult ostriches standing in the farm paddock', text: 'Our adult flock lives here. Buyers can enquire about fertilised eggs and young chicks.' }
 ];
 const featuredPost = (await getPosts())[0];
+const description = 'Adam Crest Farms is a centre for agricultural research, innovation and commercial production in Osun State, Nigeria. Explore our crops and livestock.';
 const schema = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Adam Crest Farms',
+  description, slogan: 'Rooted in Osun State. Growing for Nigeria.',
   url: absolute('/'), logo: absolute('/assets/brand/adam-crest-farms-logo.jpeg'), foundingDate: '2026',
   contactPoint: { '@type': 'ContactPoint', contactType: 'WhatsApp enquiries', telephone: whatsappNumber.replaceAll(' ', ''), url: whatsappUrl },
   address: { '@type': 'PostalAddress', streetAddress: 'Ologobi Village', addressLocality: 'Ede South', addressRegion: 'Osun State', addressCountry: 'NG' },
   sameAs: ['https://www.instagram.com/adamcrestfarms/', 'https://www.tiktok.com/@adamcrestfarms', 'https://www.facebook.com/profile.php?id=61596237654943']
 };
 ---
-<Base route={route} title="Adam Crest Farms | Crops & livestock in Osun State" description="Explore Adam Crest Farms in Ede South, Osun State: cucumbers, tomatoes, bell peppers, ostrich eggs and chicks, sheep and goats. Prices by quotation." image="/assets/farm/greenhouses.webp" imageAlt="Greenhouses at Adam Crest Farms" schema={schema}>
+<Base route={route} title="Adam Crest Farms | Agricultural Research & Production in Osun" description={description} image="/assets/farm/greenhouses.webp" imageAlt="Greenhouses at Adam Crest Farms" schema={schema}>
   <FarmCover />
   <section id="our-farm" class="farm-statement" aria-labelledby="story-title">
     <img class="statement-image" src={href(route, '/assets/farm/greenhouses.webp')} width="1280" height="720" alt="" loading="lazy" />
     <div class="wrap statement-copy">
-      <p>Adam Crest Farms began in 2026.</p>
-      <h2 id="story-title">We started this farm to grow food and create work <em>for the next generation.</em></h2>
+      <h2 id="story-title">Agriculture for today <em>and the next generation.</em></h2>
+      <p>Established in 2026 in Osun State, Adam Crest Farms brings together agricultural research, innovation and commercial production across crops and livestock.</p>
       <a class="text-link" href={href(route, '/about/')}>About the farm <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section class="wrap farm-pillars" aria-label="Our areas of focus">
+    <div>
+      <h2>Agricultural Research</h2>
+      <p>We want to understand how local conditions affect the vegetables we grow and the animals we raise.</p>
+    </div>
+    <div>
+      <h2>Innovation</h2>
+      <p>We aim to find better ways to care for crops and livestock, from raising seedlings to looking after young ostriches.</p>
+    </div>
+    <div>
+      <h2>Commercial Production</h2>
+      <p>We grow vegetables and raise livestock for households, restaurants, market traders and wholesalers.</p>
     </div>
   </section>
   <section class="section wrap" aria-labelledby="range-title">
@@ -104,7 +120,7 @@ const schema = {
     <div class="section contact-layout">
       <div class="home-enquiry-copy">
         <h2 id="form-title">Ready to <em>enquire?</em></h2>
-        <p>Need a quote for several items? Include the quantities and when you need them in one message.</p>
+        <p>Ask for a quote, share a research question or tell us how you’d like to work with the farm.</p>
         <a class="text-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {whatsappNumber} <svg class="icon" aria-hidden="true"><use href="#external" /></svg></a>
       </div>
       <div class="enquiry-card"><EnquiryForm /></div>

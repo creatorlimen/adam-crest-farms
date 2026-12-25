@@ -30,12 +30,19 @@
   const status = document.querySelector('#copy-status');
   const requested = new URLSearchParams(window.location.search).get('product');
   if ([...product.options].some(option => option.value === requested)) product.value = requested;
+  const details = form.elements.details;
+  const defaultPrompt = details.placeholder;
+  function updatePrompt() {
+    details.placeholder = product.selectedOptions[0].dataset.prompt || defaultPrompt;
+  }
+  updatePrompt();
+  product.addEventListener('change', updatePrompt);
 
   function currentEnquiry() {
     return window.FarmEnquiry.formatEnquiry({
       product: product.value,
       location: form.elements.location.value,
-      details: form.elements.details.value
+      details: details.value
     });
   }
 

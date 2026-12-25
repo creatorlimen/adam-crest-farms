@@ -4,17 +4,17 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import { whatsappNumber, whatsappUrl } from '../lib/contact.mjs';
 const route = '/contact/';
 ---
-<Base route={route} title="Contact & product enquiries | Adam Crest Farms" description={`Message Adam Crest Farms on WhatsApp at ${whatsappNumber} for prices, availability and bulk supply of vegetables and livestock in Ede South, Osun State.`}>
+<Base route={route} title="Contact Adam Crest Farms | Products, Research & Partnerships" description={`Message Adam Crest Farms on WhatsApp at ${whatsappNumber} for product quotes, commercial supply, agricultural research and partnership enquiries.`}>
   <div class="wrap contact-layout">
     <div class="contact-copy">
       <h1>Contact <em>the farm.</em></h1>
-      <p>Ask us about prices, availability or bulk supply on WhatsApp.</p>
+      <p>Message us on WhatsApp for prices and bulk supply, or to discuss agricultural research and partnerships.</p>
       <a class="contact-handle" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={'WhatsApp ' + whatsappNumber}>{whatsappNumber} <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <address>Ologobi Village, Ede South<br />Osun State, Nigeria</address>
       <p class="arrangements-pending">Please enquire about collection, delivery or a visit before making plans.</p>
     </div>
     <div class="enquiry-card">
-      <h2 id="form-title">Request a quote</h2>
+      <h2 id="form-title">How can we help?</h2>
       <EnquiryForm />
     </div>
   </div>

@@ -13,7 +13,7 @@ const blog = defineCollection({
     title: z.string().min(10).max(100),
     seoTitle: z.string().min(10).max(70),
     description: z.string().min(60).max(180),
-    category: z.enum(['ostriches', 'sheep', 'goats', 'crops', 'farm-life']),
+    category: z.enum(['ostriches', 'sheep', 'goats', 'crops', 'farm-life', 'research', 'innovation', 'agricultural-developments']),
     status: z.enum(['draft', 'published']).default('draft'),
     author: z.literal('Adam Crest Farms'),
     researchedAt: date,

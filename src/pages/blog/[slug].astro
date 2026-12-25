@@ -13,7 +13,10 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const data = post.data;
 const product = products.find(item => item.slug === data.category);
-const quoteUrl = product ? productEnquiryUrl(product) : whatsappLink('Hello Adam Crest Farms, I would like to request a quote.');
+const editorialTopic = ['research', 'innovation', 'agricultural-developments'].includes(data.category);
+const enquiryUrl = editorialTopic
+  ? whatsappLink(`Hello Adam Crest Farms, I would like to discuss your article “${data.title}”.`)
+  : product ? productEnquiryUrl(product) : whatsappLink('Hello Adam Crest Farms, I would like to request a quote.');
 const route = articleRoute(post);
 const related = (await getPosts()).filter(p => p.id !== post.id && p.data.category === data.category).slice(0, 2);
 const schema = {
@@ -55,7 +58,10 @@ const schema = {
       <div>
         <div class="prose"><Content /></div>
         <section class="article-sources" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; further reading</h2><ol>{data.sources.map(source => <li><a href={source.url}>{source.title}</a><span>Checked {formatDate(source.accessed)}</span></li>)}</ol></section>
-        <aside class="article-enquiry"><h2>Product enquiries</h2><a class="button button-forest" href={quoteUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <svg class="icon" aria-hidden="true"><use href="#external" /></svg></a></aside>
+        <aside class="article-enquiry">
+          <h2>{editorialTopic ? 'Discuss this article' : 'Product enquiries'}</h2>
+          <a class="button button-forest" href={enquiryUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <svg class="icon" aria-hidden="true"><use href="#external" /></svg></a>
+        </aside>
       </div>
     </div>
     {related.length > 0 && <section class="related-posts" aria-labelledby="related-title"><h2 id="related-title">Keep exploring.</h2><div class="post-list">{related.map(p => <PostCard route={route} post={p} />)}</div></section>}
